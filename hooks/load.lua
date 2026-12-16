@@ -1,4 +1,4 @@
--- Werekracken's Stone Warden Race Unlock Fork
+-- Werekracken's Stone Warden Race Unlock
 -- Lifts the Dwarf-only lock on Stone Warden, and lets Adventurers and
 -- Wanderers draw talent trees from every class, without replacing any of the
 -- game's own files.
