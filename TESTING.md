@@ -6,7 +6,7 @@ How this Tales of Maj'Eyal (ToME) addon is tested and why.
 
 The most coverage and impact from a small number of tests. Cover what the addon is for first, then what could spoil a game. Skip rare cases with little effect, and anything another test already covers.
 
-- **Test behavior:** any race can pick Stone Warden, Adventurers and Wanderers get trees from every class, and random bosses still don't get the classes they shouldn't.
+- **Test behavior:** any race can pick Stone Warden, Adventurers and Wanderers get trees from every class, and random bosses still don't get the classes they shouldn't. Classes from other addons that build their tree list the way Adventurer does don't cause an endless loop.
 - **Don't test data:** which trees a class has is up to ToME.
 - **Leave to playtesting:** the character creation screens themselves, balance, and how well unusual trees work.
 
