@@ -9,18 +9,17 @@ local tests = {}
 function tests.test_classes_are_defined_before_the_addon_changes_them()
 	gamecode.need()
 	local load = gamecode.tome("mod/load.lua")
-	local classes = load:find('Birther:loadDefinition("/data/birth/descriptors.lua")', 1, true)
-	local hook = load:find('class:triggerHook{"ToME:load"}', 1, true)
-	lu.assertNotNil(classes)
-	lu.assertNotNil(hook)
-	lu.assertTrue(classes < hook)
+	local classes, hook = 'Birther:loadDefinition("/data/birth/descriptors.lua")', 'class:triggerHook{"ToME:load"}'
+	gamecode.assertHas(load, classes, "load.lua")
+	gamecode.assertHas(load, hook, "load.lua")
+	lu.assertTrue(load:find(classes, 1, true) < load:find(hook, 1, true), "ToME:load now runs before classes are defined")
 end
 
 function tests.test_random_bosses_still_skip_flagged_classes()
 	gamecode.need()
 	local state = gamecode.tome("mod/class/GameState.lua")
 	for _, name in ipairs{"applyRandomClass", "applyRandomClassNew"} do
-		lu.assertStrContains(gamecode.source(state, name), "if not cdata.not_on_random_boss and")
+		gamecode.assertHas(gamecode.source(state, name), "if not cdata.not_on_random_boss and", name)
 	end
 end
 

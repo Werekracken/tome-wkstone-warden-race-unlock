@@ -54,11 +54,13 @@ If the imitation goes stale, the two disagree. `tests/cases/game_assumptions.lua
 
 **Read the game's files, don't start the game.** ToME's archives are zip files. `tests/support/gamecode.lua` reads single files from them with Windows' own `tar`. No game code is copied into this repo.
 
+**Fail quickly, and say what broke.** Checks on ToME's text use `gamecode.assertHas`, which names the missing code. LuaUnit's own text checks, such as `assertStrContains`, put the whole text in the message and can take minutes to report it.
+
 The tests use LuaJIT because ToME does, and [LuaUnit](https://github.com/bluebird75/luaunit) because it is one Lua file, kept in `tests/vendor`. `tests/`, `Tools/` and this file stay out of the released addon: ToME needs only `init.lua` and `hooks`.
 
 ## Adding a test
 
-1. Add a scenario to `tests/cases/class_behavior.lua`, and it runs in both suites. For something ToME's files must contain, add to `tests/cases/game_assumptions.lua`.
+1. Add a scenario to `tests/cases/class_behavior.lua`, and it runs in both suites. For something ToME's files must contain, add to `tests/cases/game_assumptions.lua`, using `gamecode.assertHas`.
 2. If it needs a new stub, keep it to a few lines, and use ToME's real function in `real` where practical.
 3. **Break the addon on purpose and check that the test fails.** For a bug fix, check that it fails without the fix.
 
