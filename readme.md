@@ -2,6 +2,7 @@
 
 - [Werekracken's Stone Warden Race Unlock](#werekrackens-stone-warden-race-unlock)
   - [Description](#description)
+  - [Testing](#testing)
   - [Changelog](#changelog)
 
 ---
@@ -21,6 +22,10 @@ This addon began as a fork of Bnnuy's [Stone Warden Race Unlock](https://te4.org
 [Download](https://te4.org/games/addons/tome/wkstone-warden-race-unlock)
 
 [Forum](https://forums.te4.org/viewtopic.php?f=50&t=53298)
+
+## Testing
+
+See [TESTING.md](TESTING.md) for how the addon is tested and how to run the checks.
 
 ## Changelog
 

@@ -6,6 +6,7 @@ max_line_length = false
 exclude_files = {
   ".luarocks",
   ".install",
+  "tests/vendor",
 }
 
 -- init.lua declares the addon by setting these globals; any other global there
