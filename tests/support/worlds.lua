@@ -4,7 +4,10 @@
 --   real(gamecode, options)  ToME's own versions of those, with its Wilder classes, for the
 --                            integration tests
 -- Both run the same scenarios (cases/class_behavior.lua), so the imitation can't drift from the game
--- without a test failing. options.without names a class to leave out.
+-- without a test failing. Options:
+--   without       the name of a class to leave out
+--   copy_trees    "before" or "after" the addon loads, another addon adds a class that uses Adventurer's
+--                 own talents_types
 
 local engine = require "support.engine"
 
@@ -45,9 +48,20 @@ local function newWorld(Birther, WandererSeed, options)
 		end
 		return names
 	end
-	world.boss_classes_without_addon = world.bossClasses()
 
+	local function addCopycat()
+		Birther:newBirthDescriptor{
+			type = "subclass", name = "Copycat", desc = "", not_on_random_boss = true,
+			talents_types = def.subclass.Adventurer.talents_types,
+		}
+		def.class.Addon.descriptor_choices.subclass.Copycat = "allow"
+	end
+	local copy_trees = options and options.copy_trees
+
+	if copy_trees == "before" then addCopycat() end
+	world.boss_classes_without_addon = world.bossClasses()
 	engine.loadAddon(Birther, WandererSeed)
+	if copy_trees == "after" then addCopycat() end
 
 	--- Character creation, up to the class screen, for a character of this race.
 	local function newBirth(race)

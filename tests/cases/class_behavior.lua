@@ -21,6 +21,7 @@ return function(newWorld)
 
 	function tests.test_adventurers_get_trees_from_every_class_and_random_bosses_do_not()
 		local world = newWorld()
+		world.adventurerTrees("Human") -- the class screen asks again whenever the player picks another class or race
 		local trees = world.adventurerTrees("Human")
 		for _, tree in ipairs(TREES) do lu.assertEquals(trees[tree], {false, 0}, tree) end
 		lu.assertEquals(trees["technique/combat-training"], {true, 0})
@@ -43,6 +44,16 @@ return function(newWorld)
 		-- What it didn't start with, it learns as it levels up.
 		while #actor.randventurer_class_trees > 0 do actor:randventurerLearn("class", true) end
 		for _, tree in ipairs(TREES) do lu.assertTrue(actor.learnt[tree], tree) end
+	end
+
+	-- With its flag lifted, such a class used to find itself among the classes and call itself forever.
+	function tests.test_a_class_that_copies_adventurers_tree_list_does_not_loop()
+		for _, when in ipairs{"before", "after"} do
+			local world = newWorld{copy_trees = when}
+			lu.assertEquals(world.adventurerTrees("Human")["addon/Human"], {false, 0}, when)
+			lu.assertEquals(#world.makeWanderer("Human", function() end).learnt, 4, when)
+			lu.assertEquals(world.bossClasses(), world.boss_classes_without_addon, when)
+		end
 	end
 
 	function tests.test_a_missing_class_breaks_nothing()
