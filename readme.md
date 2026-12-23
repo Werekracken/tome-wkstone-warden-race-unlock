@@ -3,6 +3,8 @@
 - [Werekracken's Stone Warden Race Unlock](#werekrackens-stone-warden-race-unlock)
   - [Description](#description)
   - [Testing](#testing)
+  - [AI disclosure](#ai-disclosure)
+  - [License](#license)
   - [Changelog](#changelog)
 
 ---
@@ -26,6 +28,14 @@ This addon began as a fork of Bnnuy's [Stone Warden Race Unlock](https://te4.org
 ## Testing
 
 See [TESTING.md](TESTING.md) for how the addon is tested and how to run the checks.
+
+## AI disclosure
+
+The code and documentation were written with AI assistance (Claude Code).
+
+## License
+
+The code is licensed under the [GNU GPL v3](LICENSE), the same license as ToME's.
 
 ## Changelog
 
